@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的酷炫主页 | Download</title>
+    <style>
+        /* 1. 全局样式和彩色背景 */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            overflow: hidden; /* 防止表情符号溢出导致滚动条 */
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+            color: #fff;
+        }
+
+        /* 动画：背景渐变循环 */
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 2. 表情符号的容器和动画 */
+        .emoji-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* 允许点击穿透到下面的按钮 */
+            z-index: 1; /* 位于按钮下方 */
+        }
+
+        .emoji {
+            position: absolute;
+            font-size: 30px; /* 表情符号大小 */
+            opacity: 0.5; /* 半透明 */
+            animation: float-random 15s infinite ease-in-out;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+
+        /* 动画：表情符号随机浮动 */
+        @keyframes float-random {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(10vw, 5vh) rotate(5deg); }
+            50% { transform: translate(-5vw, -10vh) rotate(-5deg); }
+            75% { transform: translate(15vw, 10vh) rotate(8deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        /* 3. 按钮容器 */
+        .button-wrapper {
+            z-index: 10; /* 确保按钮位于所有表情之上 */
+            text-align: center;
+        }
+
+        /* 4. 炫彩按钮样式 */
+        .cool-button {
+            padding: 20px 40px;
+            font-size: 28px;
+            font-weight: bold;
+            color: #fff;
+            cursor: pointer;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden; /* 隐藏伪元素溢出部分 */
+
+            /* 炫彩渐变背景 */
+            background: linear-gradient(90deg, #ff00cc, #3333ff, #00ff99, #ffff00);
+            background-size: 400% 400%;
+            animation: button-gradient 4s ease infinite;
+        }
+
+        /* 动画：按钮背景渐变循环 */
+        @keyframes button-gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 按钮悬停效果 */
+        .cool-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        /* 按钮点击效果 */
+        .cool-button:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        /* 按钮光影闪烁效果（使用伪元素） */
+        .cool-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2); /* 白色半透明光带 */
+            transform: skewX(-30deg);
+            transition: all 0.7s;
+        }
+
+        .cool-button:hover::before {
+            left: 100%; /* 鼠标悬停时，光带滑过按钮 */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="emoji-container" id="emojiContainer">
+        </div>
+
+    <div class="button-wrapper">
+        <button class="cool-button" onclick="handleDownload()">
+            下载⏬download⏬
+        </button>
+    </div>
+
+    <script>
+        // 5. JavaScript：生成和放置表情符号
+        const emojiContainer = document.getElementById('emojiContainer');
+        const emojiCount = 50; // 你想要的表情符号数量
+        const emojiSymbol = '😂';
+
+        for (let i = 0; i < emojiCount; i++) {
+            const emoji = document.createElement('span');
+            emoji.className = 'emoji';
+            emoji.textContent = emojiSymbol;
+
+            // 随机位置（X 和 Y）
+            const x = Math.random() * 100; // 0% 到 100%
+            const y = Math.random() * 100; // 0% 到 100%
+            emoji.style.left = `${x}vw`;
+            emoji.style.top = `${y}vh`;
+
+            // 随机动画延迟和持续时间，使浮动效果更分散
+            const delay = Math.random() * 5; // 0 到 5 秒的延迟
+            const duration = 10 + Math.random() * 10; // 10 到 20 秒的持续时间
+            emoji.style.animationDelay = `-${delay}s`; /* 负延迟让动画一开始就处于中间状态 */
+            emoji.style.animationDuration = `${duration}s`;
+
+            // 随机旋转起始角度
+            const rotation = Math.random() * 360;
+            emoji.style.transform = `rotate(${rotation}deg)`;
+
+            emojiContainer.appendChild(emoji);
+        }
+
+        // 6. JavaScript：按钮点击事件处理
+        function handleDownload() {
+            // **已修改：点击按钮后，直接跳转到你指定的 GitHub 原始文件链接**
+            window.location.href = 'https://github.com/zachyu1314/download/raw/refs/heads/main/FWdownload.pkg';
+        }
+    </script>
+</body>
+</html>
